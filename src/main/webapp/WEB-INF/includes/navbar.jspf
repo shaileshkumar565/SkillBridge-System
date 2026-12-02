@@ -1,0 +1,63 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<nav class="navbar navbar-expand-lg sb-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="${pageContext.request.contextPath}/home">
+      <img src="${pageContext.request.contextPath}/images/skillbridge-logo.svg" alt="SkillBridge Logo" width="34" height="34">
+      <span class="sb-brand fs-4">SkillBridge</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sbMainNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="sbMainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 gap-lg-1">
+        <li class="nav-item">
+          <a class="nav-link fw-semibold ${activeNav == 'home' ? 'text-primary' : ''}" href="${pageContext.request.contextPath}/home">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold ${activeNav == 'skills' ? 'text-primary' : ''}" href="${pageContext.request.contextPath}/skills">Explore Skills</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold ${activeNav == 'about' ? 'text-primary' : ''}" href="${pageContext.request.contextPath}/about.jsp">About</a>
+        </li>
+        <c:if test="${not empty sessionScope.student}">
+          <li class="nav-item">
+            <a class="nav-link fw-semibold ${activeNav == 'dashboard' ? 'text-primary' : ''}" href="${pageContext.request.contextPath}/dashboard">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold ${activeNav == 'requests' ? 'text-primary' : ''}" href="${pageContext.request.contextPath}/my-requests">Requests</a>
+          </li>
+        </c:if>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <c:choose>
+          <c:when test="${not empty sessionScope.student}">
+            <a href="${pageContext.request.contextPath}/add-skill" class="btn btn-sm sb-btn-primary px-3 py-2">
+              <i class="bi bi-plus-circle me-1"></i>Add Skill
+            </a>
+            <div class="dropdown">
+              <button class="btn btn-light border dropdown-toggle d-flex align-items-center gap-2 rounded-3 py-1 px-2" type="button" data-bs-toggle="dropdown">
+                <span class="sb-avatar" style="width:30px;height:30px;font-size:0.78rem;">
+                  <c:out value="${sessionScope.student.initials}"/>
+                </span>
+                <span class="fw-semibold small d-none d-sm-inline"><c:out value="${sessionScope.student.fullName}"/></span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-3">
+                <li><a class="dropdown-item" href="${pageContext.request.contextPath}/dashboard"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a></li>
+                <li><a class="dropdown-item" href="${pageContext.request.contextPath}/profile"><i class="bi bi-person me-2"></i>My Profile</a></li>
+                <li><a class="dropdown-item" href="${pageContext.request.contextPath}/skills?mine=1"><i class="bi bi-collection me-2"></i>My Skills</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item text-danger" href="${pageContext.request.contextPath}/logout"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+              </ul>
+            </div>
+          </c:when>
+          <c:otherwise>
+            <a href="${pageContext.request.contextPath}/login.jsp" class="btn sb-btn-outline px-3 py-2">Login</a>
+            <a href="${pageContext.request.contextPath}/register.jsp" class="btn sb-btn-primary px-3 py-2">Get Started</a>
+          </c:otherwise>
+        </c:choose>
+      </div>
+    </div>
+  </div>
+</nav>

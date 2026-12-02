@@ -1,0 +1,31 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<footer class="sb-footer py-4 mt-5">
+  <div class="container">
+    <div class="row gy-3 align-items-center">
+      <div class="col-md-5">
+        <div class="d-flex align-items-center gap-2 mb-1">
+          <img src="${pageContext.request.contextPath}/images/skillbridge-logo.svg" alt="SkillBridge" width="26" height="26">
+          <span class="fw-bold text-white fs-5">SkillBridge</span>
+        </div>
+        <p class="small mb-0 text-secondary">
+          Student Skill Exchange Platform &mdash; B.Tech CSE Mini-Project built with Java Servlets, JSP, JDBC, MySQL/MariaDB &amp; Bootstrap 5.
+        </p>
+      </div>
+      <div class="col-md-4 small">
+        <div class="fw-semibold text-white mb-1">Quick Links</div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="${pageContext.request.contextPath}/home">Home</a>
+          <a href="${pageContext.request.contextPath}/skills">Explore Skills</a>
+          <a href="${pageContext.request.contextPath}/about.jsp">About</a>
+          <a href="${pageContext.request.contextPath}/login.jsp">Student Login</a>
+        </div>
+      </div>
+      <div class="col-md-3 text-md-end small">
+        <div class="text-white fw-semibold">Department of CSE</div>
+        <div class="text-secondary">support@skillbridge.edu</div>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="${pageContext.request.contextPath}/js/skillbridge.js"></script>

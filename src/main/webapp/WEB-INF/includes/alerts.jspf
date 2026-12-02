@@ -1,0 +1,14 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<c:if test="${not empty requestScope.error}">
+  <div class="alert alert-danger alert-dismissible fade show rounded-3 border-0 shadow-sm mb-3" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i><c:out value="${requestScope.error}"/>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+</c:if>
+<c:if test="${not empty requestScope.flashMessage}">
+  <div class="alert alert-${empty requestScope.flashType ? 'info' : requestScope.flashType} alert-dismissible fade show rounded-3 border-0 shadow-sm mb-3" role="alert">
+    <i class="bi bi-info-circle-fill me-2"></i><c:out value="${requestScope.flashMessage}"/>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+  </div>
+</c:if>

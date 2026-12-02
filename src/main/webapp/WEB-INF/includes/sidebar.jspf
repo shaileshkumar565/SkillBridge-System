@@ -1,0 +1,40 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<aside class="sb-sidebar">
+  <div class="d-flex align-items-center gap-3 pb-3 mb-3 border-bottom">
+    <div class="sb-avatar"><c:out value="${sessionScope.student.initials}"/></div>
+    <div class="overflow-hidden">
+      <div class="fw-bold text-truncate"><c:out value="${sessionScope.student.fullName}"/></div>
+      <div class="small text-muted text-truncate">
+        <c:out value="${sessionScope.student.course}"/> &bull; Sem <c:out value="${sessionScope.student.semester}"/>
+      </div>
+    </div>
+  </div>
+  <nav class="nav flex-column">
+    <a class="nav-link ${activeSide == 'dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/dashboard">
+      <i class="bi bi-grid-1x2-fill"></i> Dashboard
+    </a>
+    <a class="nav-link ${activeSide == 'browse' ? 'active' : ''}" href="${pageContext.request.contextPath}/skills">
+      <i class="bi bi-compass"></i> Browse Skills
+    </a>
+    <a class="nav-link ${activeSide == 'myskills' ? 'active' : ''}" href="${pageContext.request.contextPath}/skills?mine=1">
+      <i class="bi bi-journal-code"></i> My Skills
+    </a>
+    <a class="nav-link ${activeSide == 'addskill' ? 'active' : ''}" href="${pageContext.request.contextPath}/add-skill">
+      <i class="bi bi-plus-square"></i> Add New Skill
+    </a>
+    <a class="nav-link ${activeSide == 'requests' ? 'active' : ''}" href="${pageContext.request.contextPath}/my-requests">
+      <i class="bi bi-arrow-left-right"></i> Exchange Requests
+    </a>
+    <a class="nav-link ${activeSide == 'profile' ? 'active' : ''}" href="${pageContext.request.contextPath}/profile">
+      <i class="bi bi-person-badge"></i> My Profile
+    </a>
+    <a class="nav-link ${activeSide == 'about' ? 'active' : ''}" href="${pageContext.request.contextPath}/about.jsp">
+      <i class="bi bi-info-circle"></i> About Project
+    </a>
+    <hr class="my-2">
+    <a class="nav-link text-danger" href="${pageContext.request.contextPath}/logout">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+  </nav>
+</aside>

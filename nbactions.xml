@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+    <action>
+        <actionName>CUSTOM-Run Admin Console (Swing)</actionName>
+        <displayName>Run Admin Console (Swing)</displayName>
+        <goals>
+            <goal>process-classes</goal>
+            <goal>org.codehaus.mojo:exec-maven-plugin:3.5.0:java</goal>
+        </goals>
+        <properties>
+            <exec.mainClass>com.skillbridge.admin.AdminLogin</exec.mainClass>
+        </properties>
+    </action>
+    <action>
+        <actionName>CUSTOM-Test JDBC Connection</actionName>
+        <displayName>Test JDBC Connection</displayName>
+        <goals>
+            <goal>process-classes</goal>
+            <goal>org.codehaus.mojo:exec-maven-plugin:3.5.0:java</goal>
+        </goals>
+        <properties>
+            <exec.mainClass>com.skillbridge.DBConnectionTest</exec.mainClass>
+        </properties>
+    </action>
+</actions>
